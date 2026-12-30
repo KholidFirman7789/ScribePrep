@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#087bf5" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta name="description" content="Siapkan audio. Rapikan transkrip. Potong audio dan gabungkan subtitle untuk alur transkripsi." />
+    <title>ScribePrep</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-icon"><img class="brand-mark" src="/src/assets/scribeprep-logo-ui.png" alt="" /></div>
+          <div><strong>Scribe<span>Prep</span></strong><small>SIAPKAN AUDIO. RAPIKAN TRANSKRIP.</small></div>
+        </div>
+        <div class="top-actions">
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Mode gelap</span></button>
+          <div class="top-tag"><i></i> PROSES LOKAL</div>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div id="intro-eyebrow" class="eyebrow"><span>01</span> EKSTRAKSI AUDIO</div>
+          <h1 id="intro-heading">Siapkan audio<br /><em>untuk transkripsi.</em></h1>
+          <p id="intro-description">Potong video panjang menjadi beberapa file MP3 yang siap diunggah.</p>
+        </section>
+
+        <div class="mode-tabs" role="tablist" aria-label="Mode PotongAudio">
+          <button id="mode-extract" class="mode-tab active" role="tab" aria-selected="true" type="button">Potong audio</button>
+          <button id="mode-merge" class="mode-tab" role="tab" aria-selected="false" type="button">Gabung SRT</button>
+        </div>
+
+        <section id="extract-workspace" class="workspace">
+          <button id="drop-zone" class="drop-zone" type="button" aria-label="Pilih video atau seret ke sini">
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="drop-title">Pilih video untuk diproses</span>
+            <span class="drop-subtitle">atau seret dan lepas file ke area ini</span>
+            <span class="format-list">MP4 <b>·</b> MKV <b>·</b> MOV <b>·</b> AVI <b>·</b> WEBM</span>
+          </button>
+
+          <section id="video-card" class="video-card hidden" aria-live="polite">
+            <div class="video-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg>
+            </div>
+            <div class="video-details"><span class="label">VIDEO DIPILIH</span><strong id="video-name">—</strong><span id="video-meta" class="muted">—</span></div>
+            <button id="change-file" class="text-button" type="button">Ganti video</button>
+          </section>
+
+          <section id="preview-card" class="preview-card hidden">
+            <div class="section-heading"><div><span class="label">PREVIEW PEMBAGIAN</span><span id="preview-summary" class="preview-summary"></span></div><span class="chip">MP3 · MONO · 64 KBPS</span></div>
+            <div id="part-preview" class="part-preview"></div>
+            <div id="part-warning" class="warning hidden"><span aria-hidden="true">!</span><span>Jumlah part lebih dari 3. Batas harian akun gratis TurboScribe biasanya 3 file.</span></div>
+          </section>
+
+          <section id="progress-card" class="progress-card hidden" aria-live="polite">
+            <div class="progress-heading"><div><span class="label">PROSES EKSTRAKSI</span><strong id="progress-label">Menyiapkan part...</strong></div><span id="total-percent" class="percent">0%</span></div>
+            <div class="progress-track"><div id="total-bar" class="progress-fill"></div></div>
+            <div class="progress-meta"><span id="progress-detail">0 dari 0 part selesai</span><span id="eta">Menghitung sisa waktu…</span></div>
+            <div id="part-progress" class="part-progress"></div>
+          </section>
+
+          <div id="error-box" class="error-box hidden" role="alert"></div>
+
+          <footer class="actions">
+            <div class="privacy-note"><span class="lock-icon" aria-hidden="true">⌑</span><span>File tetap di perangkatmu.<br /><b>Tidak ada yang diunggah.</b></span></div>
+            <div class="action-buttons">
+              <button id="cancel-button" class="button button-quiet hidden" type="button">Batal</button>
+              <button id="open-folder-button" class="button button-quiet hidden" type="button">Buka folder output <span aria-hidden="true">↗</span></button>
+              <button id="start-button" class="button button-primary" type="button" disabled><span>Mulai ekstrak</span><span aria-hidden="true">→</span></button>
+            </div>
+          </footer>
+        </section>
+
+        <section id="merge-workspace" class="workspace hidden">
+          <div class="merge-pickers">
+            <section class="picker-card">
+              <div class="picker-heading"><span class="label">FILE TRANSKRIP</span><span id="srt-count" class="picker-count">0 file</span></div>
+              <button id="choose-srt" class="button picker-button" type="button"><span>Pilih file SRT</span><span aria-hidden="true">＋</span></button>
+              <div id="srt-file-list" class="selected-file-list"><span class="empty-hint">Belum ada file dipilih.</span></div>
+            </section>
+            <section class="picker-card">
+              <div class="picker-heading"><span class="label">FILE AUDIO PART</span><span id="mp3-count" class="picker-count">0 file</span></div>
+              <button id="choose-mp3" class="button picker-button" type="button"><span>Pilih file MP3</span><span aria-hidden="true">＋</span></button>
+              <div id="mp3-file-list" class="selected-file-list"><span class="empty-hint">Belum ada file dipilih.</span></div>
+            </section>
+          </div>
+
+          <label class="watermark-option">
+            <input id="remove-watermark" type="checkbox" />
+            <span class="watermark-check" aria-hidden="true"></span>
+            <span class="watermark-copy"><strong>Hapus watermark TurboScribe</strong><small>Hanya frasa watermark yang dihapus; teks dan timestamp lain tetap.</small></span>
+          </label>
+
+          <div id="merge-warning" class="merge-warning hidden" role="status">
+            <span class="warning-mark" aria-hidden="true">!</span>
+            <ul id="merge-warning-list"></ul>
+          </div>
+
+          <section id="offset-card" class="offset-card hidden">
+            <div class="section-heading"><div><span class="label">TABEL OFFSET</span><span id="offset-summary" class="preview-summary"></span></div><span class="chip">DURASI FFPROBE · MILIDETIK</span></div>
+            <div class="table-scroll">
+              <table class="offset-table">
+                <thead><tr><th>PART</th><th>FILE SRT</th><th>FILE MP3</th><th>DURASI MP3</th><th>OFFSET</th></tr></thead>
+                <tbody id="offset-rows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <div id="merge-error" class="error-box hidden" role="alert"></div>
+          <div id="merge-result" class="merge-result hidden" aria-live="polite">
+            <span class="result-check" aria-hidden="true">✓</span>
+            <div><strong id="merge-result-title">SRT berhasil digabungkan</strong><span id="merge-result-watermarks"></span><span id="merge-result-path"></span></div>
+            <button id="open-srt-folder" class="text-button" type="button">Buka folder</button>
+          </div>
+
+          <footer class="actions">
+            <div class="privacy-note"><span class="lock-icon" aria-hidden="true">⌑</span><span>Semua file diproses lokal.<br /><b>Urutan mengikuti nomor part.</b></span></div>
+            <div class="action-buttons">
+              <button id="merge-button" class="button button-primary" type="button" disabled><span>Gabung SRT</span><span aria-hidden="true">→</span></button>
+            </div>
+          </footer>
+        </section>
+      </main>
+
+      <div id="toast" class="toast hidden" role="status"></div>
+      <div class="bottom-note">POTONG AUDIO PANJANG JADI BAGIAN YANG SIAP DIPAKAI <span>·</span> v1.0</div>
+    </div>
+  </body>
+</html>
