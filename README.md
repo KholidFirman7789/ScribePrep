@@ -25,9 +25,13 @@ Layanan transkripsi gratis dapat membatasi durasi atau jumlah file yang bisa dip
 
 ## Screenshot
 
-Folder [docs/](docs/) disiapkan untuk screenshot. Simpan gambar aplikasi di sana, misalnya `docs/screenshot-utama.png`, lalu tambahkan ke bagian ini:
+### Potong audio
 
-<!-- Contoh setelah screenshot tersedia: ![Tampilan ScribePrep](docs/screenshot-utama.png) -->
+![Tampilan mode Potong audio ScribePrep](docs/screenshot-potong-audio.png)
+
+### Gabung SRT
+
+![Tampilan mode Gabung SRT ScribePrep](docs/screenshot-gabung-srt.png)
 
 ## Download dan penggunaan
 
