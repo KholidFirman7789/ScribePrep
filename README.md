@@ -37,8 +37,8 @@ Layanan transkripsi gratis dapat membatasi durasi atau jumlah file yang bisa dip
 
 ## Download dan penggunaan
 
-1. Buka [halaman rilis ScribePrep](https://github.com/KholidFirman7789/ScribePrep/releases/tag/v0.1.0), lalu unduh `ScribePrep_0.1.0_x64-setup.exe` untuk Windows 64-bit.
-2. Jalankan `ScribePrep_0.1.0_x64-setup.exe` dan ikuti petunjuk pemasangan Windows.
+1. Buka [halaman rilis ScribePrep](https://github.com/KholidFirman7789/ScribePrep/releases/tag/v0.1.1), lalu unduh `ScribePrep_0.1.1_x64-setup.exe` untuk Windows 64-bit.
+2. Jalankan `ScribePrep_0.1.1_x64-setup.exe` dan ikuti petunjuk pemasangan Windows.
 3. Buka ScribePrep dari Start Menu.
 4. Untuk membuat MP3, pilih **Potong audio**, pilih video, periksa preview part, lalu tekan **Mulai ekstrak**.
 5. Untuk menyatukan subtitle, pilih **Gabung SRT**, pilih file SRT dan MP3 part yang cocok, periksa tabel offset dan peringatannya, atur opsi watermark bila diperlukan, lalu tekan **Gabung SRT**.

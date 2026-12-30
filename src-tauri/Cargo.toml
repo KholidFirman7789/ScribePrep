@@ -1,6 +1,6 @@
 [package]
 name = "scribeprep"
-version = "0.1.0"
+version = "0.1.1"
 description = "Siapkan audio. Rapikan transkrip."
 authors = ["you"]
 edition = "2024"
