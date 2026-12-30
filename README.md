@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="src/assets/scribeprep-logo-ui.png" alt="Logo ScribePrep" width="160" />
+  <img src="src/assets/scribeprep-logo-ui.png" alt="Logo ScribePrep" width="220" />
   <h1>ScribePrep</h1>
-  <p><strong>Menyiapkan audio video menjadi beberapa MP3 dan merapikan transkrip SRT agar siap dipakai.</strong></p>
+  <p><strong>Siapkan audio. Rapikan transkrip.</strong></p>
 </div>
 
 ScribePrep adalah aplikasi desktop Windows yang bekerja secara lokal. Aplikasi ini membantu menyiapkan video panjang untuk layanan transkripsi dengan memecah audionya menjadi beberapa bagian, lalu menyatukan file subtitle hasil transkripsi menjadi satu SRT dengan waktu yang tersambung.
