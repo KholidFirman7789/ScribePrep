@@ -35,11 +35,13 @@ Layanan transkripsi gratis dapat membatasi durasi atau jumlah file yang bisa dip
 
 ## Download dan penggunaan
 
-1. Jika kamu sudah diberi akses ke repositori privat ini, buka tab **Releases** di GitHub dan unduh installer ScribePrep `.exe` dari rilis yang tersedia. Jika belum ada rilis atau tab Releases belum berisi installer, minta pemilik repositori membagikan installer atau aksesnya.
-2. Jalankan installer `.exe` dan ikuti petunjuk pemasangan Windows.
+1. Unduh [ScribePrep v0.1.0 untuk Windows 64-bit](https://github.com/KholidFirman7789/ScribePrep/releases/download/v0.1.0/ScribePrep_0.1.0_x64-setup.exe).
+2. Jalankan `ScribePrep_0.1.0_x64-setup.exe` dan ikuti petunjuk pemasangan Windows.
 3. Buka ScribePrep dari Start Menu.
 4. Untuk membuat MP3, pilih **Potong audio**, pilih video, periksa preview part, lalu tekan **Mulai ekstrak**.
 5. Untuk menyatukan subtitle, pilih **Gabung SRT**, pilih file SRT dan MP3 part yang cocok, periksa tabel offset dan peringatannya, atur opsi watermark bila diperlukan, lalu tekan **Gabung SRT**.
+
+Repositori ini privat. Teman yang ingin mengunduh installer dari GitHub harus lebih dulu diberi akses ke repositori. Kalau ingin membagikan installer tanpa mengundang mereka ke repo, kirim file `.exe` secara langsung lewat kanal yang kamu pilih.
 
 File MP3 dibuat dalam folder baru di sebelah video sumber. File SRT gabungan dibuat di folder file SRT pertama yang dipilih. Aplikasi tidak mengunggah file.
 
