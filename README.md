@@ -23,12 +23,6 @@ Layanan transkripsi gratis dapat membatasi durasi atau jumlah file yang bisa dip
 - Menyediakan tema terang dan gelap.
 - Memproses file di perangkat. Installer aplikasi menyertakan FFmpeg dan FFprobe.
 
-## Screenshot
-
-Folder [docs/](docs/) disiapkan untuk screenshot. Simpan gambar aplikasi di sana, misalnya `docs/screenshot-utama.png`, lalu tambahkan ke bagian ini:
-
-<!-- Contoh setelah screenshot tersedia: ![Tampilan ScribePrep](docs/screenshot-utama.png) -->
-
 ## Download dan penggunaan
 
 1. Jika kamu sudah diberi akses ke repositori privat ini, buka tab **Releases** di GitHub dan unduh installer ScribePrep `.exe` dari rilis yang tersedia. Jika belum ada rilis atau tab Releases belum berisi installer, minta pemilik repositori membagikan installer atau aksesnya.
